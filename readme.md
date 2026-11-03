@@ -23,6 +23,10 @@
 - Extracted boundaries are proposed for review like other extracted nodes; approve them explicitly with `konman review --id B-001`.
 - Provider switching uses the selected provider's defaults rather than silently reusing the previous provider's API format, endpoint, or credential.
 
+## Developer Documentation
+
+The [developer guide](docs/README.md) explains how the codebase is organized, how project context moves through capture and review, and where contributions belong. Start with the [code map and contribution boundaries](docs/contributing/code-map-and-boundaries.md), then read the [data model](docs/data-model.md) and the [feature workflows](docs/README.md#read-in-this-order).
+
 ---
 
 ## 🎯 Core Philosophy
