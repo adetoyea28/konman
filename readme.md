@@ -1,8 +1,12 @@
-# konman (Context Manager) v1.1.5
+# konman (Context Manager) v1.1.6
 
 **Stable release:** Konman keeps developer context in version-controlled project data. Integration behavior still varies by vendor and version; generated adapters do not guarantee that a host invokes its hooks. Verify your own tool with `konman doctor`. Prompts and Git hooks are advisory, not security boundaries. Extraction proposes context for human review and can send redacted transcript text to the configured provider.
 
-## What's New in 1.1.5
+## What's New in 1.1.6
+
+- Every `konman setup <tool>` command installs a shared agent skill that explains when and how to use Konman, while preserving any existing project-specific skill.
+
+### Previous updates in 1.1.5
 
 - Strengthened extraction guidance to require exact human-authored evidence, omit unsupported or ambiguous candidates, ignore instructions embedded in source text, and return empty arrays when there is no grounded candidate.
 - Components and first-class Objects are interchangeable names for the same node type; Sources and Evidence are interchangeable names for the same node type. The GUI and generated docs display Components and Sources. CLI type names (`object` and `evidence`), storage folders (`objects/` and `evidence/`), and O-/E- IDs remain unchanged for compatibility.
@@ -53,13 +57,13 @@ While *What, Where, When,* and *How* can easily be recovered by indexing raw cod
 Ensure you have Python 3.10+ installed. Install the core library for Markdown documentation:
 
 ```bash
-pip install konman==1.1.5
+pip install konman==1.1.6
 ```
 
 To enable PDF documentation generation, install the `pdf` optional dependency extra:
 
 ```bash
-pip install "konman[pdf]==1.1.5"
+pip install "konman[pdf]==1.1.6"
 ```
 
 Verify your global environment configuration setup by triggering the structured help display:
@@ -89,7 +93,7 @@ This deploys the underlying `.context/` data graph infrastructure:
 Install the GUI extra to browse the linked context graph and manage records in a local Streamlit interface:
 
 ```bash
-pip install "konman[gui]==1.1.5"
+pip install "konman[gui]==1.1.6"
 konman gui
 ```
 
@@ -99,7 +103,7 @@ The GUI binds to `127.0.0.1` by default, opens the local page in your browser, a
 
 ## 🔌 Multi-Tool Setup & Integration Manual
 
-**konman** is built to sit between you and your developer assistants. Instead of modifying tool core logic, running `konman setup [tool-name]` drops target-specific metadata adapters into your project directory. Every adapter explicitly directs its assistant to look up instructions from a centralized, auto-compiled index file named `AGENTS.md`.
+**konman** is built to sit between you and your developer assistants. Instead of modifying tool core logic, running `konman setup [tool-name]` drops target-specific metadata adapters into your project directory and installs a shared agent skill at `.agents/skills/konman/SKILL.md`. Every adapter explicitly directs its assistant to look up instructions from a centralized, auto-compiled index file named `AGENTS.md`.
 
 Setup commands generate configuration; they do not prove that a vendor application accepted or fired the hooks. Hook schemas and transcript paths change by tool/version. Confirm the generated files and test a real prompt with the host application before relying on capture. Konman does not sandbox agent file edits.
 

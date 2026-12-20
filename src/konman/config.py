@@ -2,10 +2,26 @@ import os
 import json
 from pathlib import Path
 from datetime import datetime
-from konman.storage import atomic_write_json
+from importlib.resources import files
+from konman.storage import atomic_write_json, atomic_write_text
 
 HOOK_CMD = "konman hook --event"
 API_FORMATS = ("openai-compatible", "anthropic", "gemini", "ollama")
+
+
+def install_konman_skill(target_dir: str) -> str:
+    """Install the shared Konman agent skill without replacing project customizations."""
+    skill_path = Path(target_dir) / ".agents" / "skills" / "konman" / "SKILL.md"
+    if skill_path.exists():
+        if not skill_path.is_file():
+            raise ValueError(f"Cannot install Konman skill because {skill_path} is not a file.")
+        return f"Preserved existing Konman agent skill at {skill_path}"
+
+    content = files("konman").joinpath("skills", "konman", "SKILL.md").read_text(encoding="utf-8")
+    skill_path.parent.mkdir(parents=True, exist_ok=True)
+    atomic_write_text(skill_path, content)
+    return f"Installed Konman agent skill at {skill_path}"
+
 
 PROVIDER_DEFAULTS = {
     "openai": ("openai-compatible", "https://api.openai.com/v1"),

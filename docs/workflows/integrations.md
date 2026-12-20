@@ -4,7 +4,7 @@ Konman connects to development tools by writing their configuration files and, w
 
 ## Setup adapters
 
-`konman setup TOOL` dispatches to an adapter in `config.py`. The adapter creates or merges tool-specific instruction and hook files. The command then refreshes `AGENTS.md`. Setup is intended to preserve unrelated settings and be safe to repeat, but inspect the generated files and test them with the exact installed tool version.
+`konman setup TOOL` dispatches to an adapter in `config.py`. Since 1.1.6, setup also installs the shared Konman agent skill at `.agents/skills/konman/SKILL.md`; an existing skill at that path is preserved. The adapter creates or merges tool-specific instruction and hook files, then setup refreshes `AGENTS.md`. Setup is intended to preserve unrelated settings and be safe to repeat, but inspect the generated files and test them with the exact installed tool version.
 
 Supported setup names are `antigravity`, `claude-code`, `codex`, `vsc-copilot`, `cursor`, and `kiro`. Their hook formats and supported events differ. The README describes known limitations for each integration. A successful setup only means configuration was written; it does not prove that the host application invoked it.
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "konman"
-version = "1.1.5"
+version = "1.1.6"
 authors = [
     { name = "Adetoye Ayomide", email = "adetoyea28@gmail.com" }
 ]
@@ -37,3 +37,6 @@ Issues = "https://github.com/adetoyea28/konman.git/issues"
 
 [project.scripts]
 konman = "konman.cli:main"
+
+[tool.setuptools.package-data]
+konman = ["skills/konman/SKILL.md"]

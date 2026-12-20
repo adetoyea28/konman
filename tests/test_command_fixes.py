@@ -396,6 +396,24 @@ class CommandFixTests(unittest.TestCase):
         self.assertEqual(kiro_payload["version"], "v1")
         self.assertTrue(any(item["trigger"] == "UserPromptSubmit" for item in kiro_payload["hooks"]))
 
+    def test_setup_installs_konman_skill_without_overwriting_existing_skill(self):
+        skill_path = self.root / ".agents" / "skills" / "konman" / "SKILL.md"
+        first = self.runner.invoke(
+            cli.main, ["setup", "claude-code", "--dir", str(self.root)]
+        )
+        self.assertEqual(first.exit_code, 0, first.output)
+        self.assertIn("Installed Konman agent skill", first.output)
+        self.assertIn("name: konman", skill_path.read_text(encoding="utf-8"))
+        self.assertIn("konman check", skill_path.read_text(encoding="utf-8"))
+
+        skill_path.write_text("project-specific skill\n", encoding="utf-8")
+        second = self.runner.invoke(
+            cli.main, ["setup", "claude-code", "--dir", str(self.root)]
+        )
+        self.assertEqual(second.exit_code, 0, second.output)
+        self.assertIn("Preserved existing Konman agent skill", second.output)
+        self.assertEqual(skill_path.read_text(encoding="utf-8"), "project-specific skill\n")
+
     def test_antigravity_setup_merges_global_and_project_hooks_idempotently(self):
         home = self.root / "home"
         system_config = home / ".gemini" / "config" / "mcp_config.json"

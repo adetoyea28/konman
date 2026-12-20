@@ -30,6 +30,7 @@ from konman.config import (
     API_FORMATS,
     inject_antigravity_hooks, inject_claude_code_adapters, inject_codex_adapters,
     inject_vsc_copilot_adapters, inject_cursor_adapters, inject_kiro_adapters,
+    install_konman_skill,
     resolve_llm_configuration, save_global_api_credentials, load_global_api_credentials,
     clear_global_api_credentials, migrate_legacy_credentials
 )
@@ -144,7 +145,9 @@ def setup_group():
 
 def _apply_adapter(injector, target_dir):
     try:
-        return injector(target_dir)
+        notes = injector(target_dir)
+        notes.append(install_konman_skill(target_dir))
+        return notes
     except (OSError, ValueError) as error:
         raise click.ClickException(f"Adapter setup failed without replacing existing configuration: {error}") from error
 
